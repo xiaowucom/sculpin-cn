@@ -1,7 +1,8 @@
 #!/bin/bash
-# 发布本站：先构建，再同步到服务器（默认传到小吾的服务器，需先配好 SSH 免密）
+# 发布本站：先构建，再同步到自己的服务器（需先在下面填好服务器地址，并配好 SSH 免密）
 set -e
 cd "$(dirname "$0")"
 ./build.sh
-rsync -avz --delete output_prod/ root@120.26.243.219:/var/www/sculpin-cn/
-echo "发布完成：http://120.26.243.219/"
+# 把 YOUR_SERVER 换成自己的服务器地址（域名或 IP），/var/www/sculpin-cn 换成网站目录
+rsync -avz --delete output_prod/ user@YOUR_SERVER:/var/www/sculpin-cn/
+echo "发布完成：http://YOUR_SERVER/"
