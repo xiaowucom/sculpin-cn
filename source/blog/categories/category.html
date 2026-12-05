@@ -1,0 +1,44 @@
+---
+layout: default
+title: 分类文章
+generator: [posts_category_index, pagination]
+pagination:
+    provider: page.category_posts
+
+---
+
+{% block head_meta %}
+    <link rel="alternate" type="application/atom+xml" href="{{ site.url }}/blog/categories/{{ page.category|url_encode(true) }}.xml" title="{{ site.title }}「{{ page.category }}」分类订阅" />
+    <meta name="robots" content="noindex, follow">
+{% endblock %}
+
+{% block title %}分类：{{ page.category }}{% endblock %}
+{% block content %}
+<div class="page-head">
+    <h1>分类：{{ page.category }}</h1>
+</div>
+{% set year = '0' %}
+{% for post in page.pagination.items %}
+{% set this_year %}{{ post.date | date("Y") }}{% endset %}
+{% if year != this_year %}
+  {% set month = '0' %}
+  {% set year = this_year %}
+{% endif %}
+{% set this_month %}{{ post.date | date("n") }}{% endset %}
+{% if month != this_month %}
+  {% set month = this_month %}
+  <h2 class="archive-month">{{ year }}年{{ month }}月</h2>
+{% endif %}
+  <div class="archive-item">
+    <time>{{ post.date | date("m月d日") }}</time>
+    <a href="{{ site.url }}{{ post.url }}">{{ post.title }}</a>
+  </div>
+{% endfor %}
+
+{% if page.pagination.previous_page or page.pagination.next_page %}
+    <nav class="pager">
+        {% if page.pagination.previous_page %}<a href="{{ site.url }}{{ page.pagination.previous_page.url }}">← 上一页</a>{% else %}<span class="pager-empty"></span>{% endif %}
+        {% if page.pagination.next_page %}<a href="{{ site.url }}{{ page.pagination.next_page.url }}">下一页 →</a>{% else %}<span class="pager-empty"></span>{% endif %}
+    </nav>
+{% endif %}
+{% endblock content %}

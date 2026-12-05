@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <title>{% block title %}{{ page.title }}{% endblock %} &mdash; {{ site.title }}</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="{{ site.description }}">
+        <meta name="theme-color" content="#1E6B4F">
+        {% block head_meta %}
+            <meta name="robots" content="index, follow">
+        {% endblock %}
+        <link rel="stylesheet" href="{{ site.url }}/build/app.css">
+        <link rel="icon" type="image/svg+xml" href="{{ site.url }}/build/avatar.svg">
+        <link rel="apple-touch-icon" href="{{ site.url }}/build/avatar.svg">
+        <link rel="alternate" type="application/atom+xml" href="{{ site.url }}/atom.xml" title="{{ site.title }} 订阅" />
+        {% block head_styles %}
+        {% endblock %}
+        {% block head_scripts %}
+        {% endblock %}
+    </head>
+    <body>
+        <header class="site-header">
+            <div class="wrap header-inner">
+                <a class="brand" href="{{ site.url }}/">
+                    <img class="brand-avatar" src="{{ site.url }}/build/avatar.svg" alt="小吾" width="36" height="36">
+                    <span class="brand-name">{{ site.title }}</span>
+                </a>
+                <button class="nav-toggle" id="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false">菜单</button>
+                <nav class="site-nav" id="site-nav">
+                    <a href="{{ site.url }}/">首页</a>
+                    <a href="{{ site.url }}/blog">归档</a>
+                    <a href="{{ site.url }}/blog/categories">分类</a>
+                    <a href="{{ site.url }}/blog/tags">标签</a>
+                    <a href="{{ site.url }}/about">关于</a>
+                </nav>
+            </div>
+            <div class="wrap search-row">
+                <div class="search" id="search">
+                    <input id="search-input" type="search" placeholder="搜索文章… 试试「写作」「手机」" autocomplete="off" aria-label="搜索文章">
+                    <div class="search-results" id="search-results" hidden></div>
+                </div>
+            </div>
+        </header>
+        <main class="wrap">
+            {% block content_wrapper %}{% block content %}{% endblock %}{% endblock %}
+        </main>
+        <footer class="site-footer">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">
+                        <img src="{{ site.url }}/build/avatar.svg" alt="小吾" width="36" height="36">
+                        <span>{{ site.title }}</span>
+                    </div>
+                    <p>{{ site.description }}</p>
+                </div>
+                <div>
+                    <h3>快速导航</h3>
+                    <ul>
+                        <li><a href="{{ site.url }}/">首页</a></li>
+                        <li><a href="{{ site.url }}/blog">文章归档</a></li>
+                        <li><a href="{{ site.url }}/blog/categories">分类浏览</a></li>
+                        <li><a href="{{ site.url }}/blog/tags">标签浏览</a></li>
+                        <li><a href="{{ site.url }}/about">关于本站</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>订阅</h3>
+                    <p>用 RSS 订阅本站，有新文章第一时间看到。</p>
+                    <ul>
+                        <li><a href="{{ site.url }}/atom.xml">RSS 订阅</a></li>
+                        <li><a href="{{ site.url }}/sitemap.xml">站点地图</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; {{ "now"|date("Y") }} {{ site.title }} · 用 Sculpin 生成的静态博客</p>
+                <p class="footer-sub">{{ site.subtitle }}</p>
+            </div>
+        </footer>
+
+        <script src="{{ site.url }}/build/app.js"></script>
+        {% block scripts %}
+        {% endblock %}
+
+        {% block scripts_after %}
+        {% endblock %}
+    </body>
+</html>

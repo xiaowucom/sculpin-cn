@@ -1,0 +1,16 @@
+---
+layout: default
+title: 标签
+use:
+    - posts_tags
+---
+<div class="page-head">
+    <h1>标签</h1>
+    <p>按标签浏览文章</p>
+</div>
+
+<div class="chip-list">
+{% for tag,posts in data.posts_tags %}
+<a href="{{ site.url }}/blog/tags/{{ tag|url_encode(true) }}">{{ tag }} <small>{{ posts|length }} 篇</small></a>
+{% endfor %}
+</div>

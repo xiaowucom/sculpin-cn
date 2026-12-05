@@ -1,0 +1,16 @@
+---
+layout: default
+title: 分类
+use:
+    - posts_categories
+---
+<div class="page-head">
+    <h1>分类</h1>
+    <p>按分类浏览文章</p>
+</div>
+
+<div class="chip-list">
+{% for category,posts in data.posts_categories %}
+<a href="{{ site.url }}/blog/categories/{{ category|url_encode(true) }}">{{ category }} <small>{{ posts|length }} 篇</small></a>
+{% endfor %}
+</div>

@@ -1,0 +1,55 @@
+---
+layout: default
+title: 首页
+generator: pagination
+pagination:
+    max_per_page: 5
+use:
+    - posts
+    - posts_categories
+    - posts_tags
+---
+<div class="hero">
+    <div class="hero-cover">
+        <h1>{{ site.title }}</h1>
+        <p>{{ site.subtitle }}</p>
+        <div class="hero-stats">
+            <span>文章 <b>{{ data.posts|length }} 篇</b></span>
+            <span>分类 <b>{{ data.posts_categories|length }} 个</b></span>
+            <span>标签 <b>{{ data.posts_tags|length }} 个</b></span>
+        </div>
+    </div>
+</div>
+
+<div class="section-head">
+    <h2>最新文章</h2>
+    <span>共 {{ data.posts|length }} 篇 · 持续更新中</span>
+</div>
+
+{% for post in page.pagination.items %}
+    <article class="post-card">
+        <div class="post-cover cover-{{ loop.index0 % 5 }}">
+            {% if post.categories|length > 0 %}
+            <span class="post-cover-cat">{{ post.categories|first }}</span>
+            {% endif %}
+        </div>
+        <div class="post-card-body">
+            <p class="post-date">{{ post.date | date("Y年n月j日") }}</p>
+            <h2><a href="{{ site.url }}{{ post.url }}">{{ post.title }}</a></h2>
+            <p class="post-excerpt">{{ post.blocks.content|striptags|slice(0, 110) }}…</p>
+            {% if post.meta.tags %}
+                <ul class="tag-list">
+                {% for tag in post.meta.tags %}
+                <li><a href="{{ site.url }}/blog/tags/{{ tag|url_encode(true) }}">{{ tag }}</a></li>
+                {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+    </article>
+{% endfor %}
+{% if page.pagination.previous_page or page.pagination.next_page %}
+    <nav class="pager">
+        {% if page.pagination.previous_page %}<a href="{{ site.url }}{{ page.pagination.previous_page.url }}">← 更新的文章</a>{% else %}<span class="pager-empty"></span>{% endif %}
+        {% if page.pagination.next_page %}<a href="{{ site.url }}{{ page.pagination.next_page.url }}">更早的文章 →</a>{% else %}<span class="pager-empty"></span>{% endif %}
+    </nav>
+{% endif %}

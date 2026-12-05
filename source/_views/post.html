@@ -1,0 +1,40 @@
+{% extends "default" %}
+
+{% block head_meta %}
+    <meta name="robots" content="index, follow">
+{% endblock %}
+
+{% block content_wrapper %}
+    <div class="article-cover">
+        {% if page.categories|length > 0 %}
+        <span class="article-cover-cat">{{ page.categories|first }}</span>
+        {% endif %}
+    </div>
+    <article class="article">
+        <header>
+            <h1>{{ page.title }}</h1>
+            <p class="article-meta">{{ page.date | date("Y年n月j日") }}{% if page.categories %} · 分类：{% for category in page.categories %}<a href="{{ site.url }}/blog/categories/{{ category|url_encode(true) }}">{{ category }}</a>{% if not loop.last %}、{% endif %}{% endfor %}{% endif %}</p>
+        </header>
+        <div>
+            {{ page.blocks.content|raw }}
+        </div>
+        {% if page.tags %}
+            <ul class="tag-list">
+            {% for tag in page.tags %}
+            <li><a href="{{ site.url }}/blog/tags/{{ tag|url_encode(true) }}">{{ tag }}</a></li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+
+        {% if page.previous_post or page.next_post %}
+            <nav class="post-nav">
+                {% if page.next_post %}
+                    <a href="{{ site.url }}{{ page.next_post.url }}" title="{{ page.next_post.title }}"><small>更新的一篇</small>{{ page.next_post.title }}</a>
+                {% endif %}
+                {% if page.previous_post %}
+                    <a href="{{ site.url }}{{ page.previous_post.url }}" title="{{ page.previous_post.title }}"><small>更早的一篇</small>{{ page.previous_post.title }}</a>
+                {% endif %}
+            </nav>
+        {% endif %}
+    </article>
+{% endblock %}

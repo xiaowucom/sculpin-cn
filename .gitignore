@@ -1,0 +1,5 @@
+/vendor/
+/output_prod/
+/output_dev/
+node_modules/
+.DS_Store

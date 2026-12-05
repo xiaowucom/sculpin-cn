@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="小吾">
+  <!-- 自制头像：松绿圆角方块 + 暖纸白「吾」字（纯文本 SVG，可进仓库） -->
+  <rect width="512" height="512" rx="128" fill="#1E6B4F"/>
+  <text x="256" y="256" text-anchor="middle" dominant-baseline="central" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="300" font-weight="800" fill="#FAFAF7">吾</text>
+</svg>

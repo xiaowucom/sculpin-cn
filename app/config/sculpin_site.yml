@@ -1,0 +1,6 @@
+# 站点信息，模板里用 `site.*` 调用，例如 {{ site.title }}
+title: 小吾的博客
+subtitle: 记录平凡日子里的小确幸，普通日子也要好好过。
+description: 小吾的个人博客：生活随笔、写作与折腾记录。默认中文，手机优先，现代简约风。
+author: 小吾
+language: zh-CN
